@@ -1,6 +1,7 @@
-export const channel = 'https://www.youtube.com/@yogeshxev9sowner';
+export const channel = 'https://www.youtube.com/@Evwithyogesh';
+export const instagram = 'https://www.instagram.com/evwithyogesh/';
 export const subscribe = 'https://urlgeni.us/youtube/channel/uEQ_cy';
-export const links = [['Home','/'],['Calculator','/calculator/'],['Videos / Shorts','/#videos'],['EV Buying Checklist','/checklist/'],['About Me','/#about']];
+export const links = [['Home','/'],['Calculator','/calculator/'],['Videos / Shorts','/videos/'],['EV Buying Checklist','/checklist/'],['About Me','/#about']];
 export const checklist = [
   ['Verify the battery health report', 'Ask for a dated OEM diagnostic or a compatible OBD state-of-health reading for the specific vehicle.'],
   ['Check battery warranty', 'Confirm remaining years and kilometres, coverage limits, and whether ownership transfer is allowed.'],

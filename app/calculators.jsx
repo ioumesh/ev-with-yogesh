@@ -33,33 +33,44 @@ export function Calculator({full=false}) {
       <label className="range-label" htmlFor={full?'full-km':'daily-km'}>Daily driving distance <output>{distance} km / day</output></label>
       <input id={full?'full-km':'daily-km'} type="range" min="0" max={full?400:150} value={distance} style={{'--progress':distance/(full?400:150)*100+'%'}} onChange={e=>setDistance(Number(e.target.value))}/>
       <div className="scale"><span>0 km</span><span>{full?200:75} km</span><span>{full?400:150} km</span></div>
-      <div className="fields compact">
-        <label>Fuel type<select value={fuel} onChange={fuelSelect}><option>Petrol</option><option>Diesel</option></select></label>
-        <label>Driving condition<select value={style} onChange={e=>setStyle(e.target.value)}>{Object.keys(styles).map(key=><option key={key}>{key}</option>)}</select></label>
-      </div>
+      <fieldset className="fuel-options">
+        <legend>Compare with</legend>
+        <div>{Object.keys(rates).map(type=><label key={type}><input type="radio" name={full?'full-fuel':'preview-fuel'} value={type} checked={fuel===type} onChange={fuelSelect}/><span>{type}</span></label>)}</div>
+      </fieldset>
       {full && <>
+        <div className="fields compact primary-fields">
+          <label>Driving condition<select value={style} onChange={e=>setStyle(e.target.value)}>{Object.keys(styles).map(key=><option key={key}>{key}</option>)}</select></label>
+          {field('capacity','Battery capacity (kWh)',.1,250,.1)}
+          <NumberField label={fuel+' price (₹/L)'} min={0} max={500} step={.1} value={price} update={setPrice}/>
+          {field('charge','Electricity tariff (₹/kWh)',0,100,.1)}
+        </div>
+        <details className="advanced"><summary>Battery, driving &amp; vehicle costs</summary>
         <h3>Battery &amp; driving</h3><div className="fields">
-          {field('capacity','Battery capacity (kWh)',.1,250,.1)}{field('usable','Usable battery (%)',1,100)}{field('soh','Battery state of health (%)',1,100)}{field('consumption','Baseline consumption (Wh/km)',1,1000)}{field('ac','AC / accessory overhead (%)',0,100)}{field('load','Extra load overhead (%)',0,100)}{field('cold','Cold-weather capacity loss (%)',0,90)}{field('days','Driving days per month',1,31)}
+          {field('usable','Usable battery (%)',1,100)}{field('soh','Battery state of health (%)',1,100)}{field('consumption','Baseline consumption (Wh/km)',1,1000)}{field('ac','AC / accessory overhead (%)',0,100)}{field('load','Extra load overhead (%)',0,100)}{field('cold','Cold-weather capacity loss (%)',0,90)}{field('days','Driving days per month',1,31)}
         </div>
         <h3>Energy prices</h3><div className="fields">
-          <NumberField label={fuel+' price (₹/L)'} min={0} max={500} step={.1} value={price} update={setPrice}/><NumberField label="Fuel efficiency (km/L)" min={.1} max={150} step={.1} value={mileage} update={setMileage}/>{field('charge','Electricity tariff (₹/kWh)',0,100,.1)}{field('loss','Charging losses (%)',0,80)}
+          <NumberField label="Fuel efficiency (km/L)" min={.1} max={150} step={.1} value={mileage} update={setMileage}/>{field('loss','Charging losses (%)',0,80)}
         </div>
         <h3>Purchase, upkeep &amp; resale</h3><div className="fields">
           {field('evPrice','EV purchase price (₹)',0,100000000)}{field('icePrice','Fuel vehicle purchase price (₹)',0,100000000)}{field('evService','EV annual upkeep (₹)',0,10000000)}{field('iceService','Fuel vehicle annual upkeep (₹)',0,10000000)}{field('evResale','EV resale after 5 years (₹)',0,100000000)}{field('iceResale','Fuel vehicle resale after 5 years (₹)',0,100000000)}
         </div>
-        <p className="small">Enter on-road prices and include expected insurance, finance charges and other ownership expenses in annual upkeep as applicable.</p>
+        <p className="small">Enter on-road prices and include expected insurance, finance charges and other ownership expenses in annual upkeep as applicable.</p></details>
       </>}
       {!full && <p className="small">Illustrative estimate · 30 days/month · ₹{price}/L at {mileage} km/L · ₹8/kWh</p>}
     </div>
-    <div>
-      <dl className="results" aria-live="polite">
+    <div className="estimate">
+      <div className="savings-summary" aria-live="polite">
+        <div><span>Monthly energy savings</span><strong>{money(savings)}</strong></div>
+        <div><span>5-year energy savings</span><strong>{money(savings*60)}</strong></div>
+      </div>
+      {full && <dl className="results" aria-live="polite">
         <div><dt>Estimated EV range</dt><dd>{Math.round(range)} km</dd></div>
-        <div><dt>Monthly charging cost</dt><dd>{money(charging)}</dd></div>
-        {full && <div><dt>Monthly fuel cost</dt><dd>{money(fueling)}</dd></div>}
-        <div><dt>Monthly energy savings</dt><dd>{money(savings)}</dd></div>
-        <div><dt>5-year energy savings</dt><dd className={savings>=0?'positive':'negative'}>{money(savings*60)}</dd></div>
-        {full && <><div><dt>5-year EV ownership cost</dt><dd>{money(evTotal)}</dd></div><div><dt>5-year fuel vehicle ownership cost</dt><dd>{money(iceTotal)}</dd></div><div><dt>5-year EV ownership savings</dt><dd className={iceTotal>=evTotal?'positive':'negative'}>{money(iceTotal-evTotal)}</dd></div></>}
-      </dl>
+        <div><dt>Monthly charging</dt><dd>{money(charging)}</dd></div>
+        <div><dt>Monthly fuel</dt><dd>{money(fueling)}</dd></div>
+        <div><dt>5-year EV ownership cost</dt><dd>{money(evTotal)}</dd></div>
+        <div><dt>5-year fuel vehicle ownership cost</dt><dd>{money(iceTotal)}</dd></div>
+        <div><dt>5-year EV ownership savings</dt><dd className={iceTotal>=evTotal?'positive':'negative'}>{money(iceTotal-evTotal)}</dd></div>
+      </dl>}
       {full ? <details className="method"><summary>How these estimates are calculated</summary><p>Range divides the energy available after usable-capacity, battery health and cold-weather adjustments by adjusted consumption. City and highway apply illustrative factors of 0.90 and 1.17 to mixed consumption. AC and load add percentage overhead. Charging costs include grid energy lost during charging. Five-year ownership cost combines purchase, energy and upkeep and deducts resale. Defaults are illustrative.</p></details> : <a className="btn dark full-link" href="/calculator/">Open Full TCO &amp; Range Calculator →</a>}
     </div>
   </div>;

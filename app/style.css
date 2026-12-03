@@ -4,3 +4,47 @@
 @media(max-width:760px){header{position:static}.container{width:calc(100% - 32px)}.homepage{padding-block:25px 34px;gap:27px}.hero,.calculator-grid,.closing,.footer{grid-template-columns:1fr}.hero{gap:19px}.hero-photo{min-height:255px;aspect-ratio:1.45}.stats{grid-template-columns:1fr 1fr}.stats div{padding:12px}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}.footer{gap:19px}.video-grid{gap:9px}.video-label{padding:8px;font-size:.85rem}.thumb-category{display:none}}
 @media(max-width:450px){.header nav{justify-content:flex-start;column-gap:12px}.header nav a{font-size:.78rem}.watch{display:none}.video-grid:not(.shorts){grid-template-columns:1fr}.video-grid:not(.shorts) .thumb-category{display:block}.shorts .video-label{overflow-wrap:anywhere}.hero h1{font-size:clamp(1.95rem,7.9vw,2.5rem)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* Channel previews and upload library */
+.social a{display:inline-flex;align-items:center;gap:6px}
+.social a:first-child svg,.watch svg,.profile svg{color:#c52636}
+.social a:last-child svg,.profile.instagram svg{color:#a62c70}
+.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.profile{padding:12px 14px;display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:12px}
+.profile:hover{border-color:#8ecab1}
+.profile img{border-radius:50%;object-fit:cover;background:var(--paper)}
+.profile strong,.profile small{display:block}
+.profile small,.video-label small{color:var(--muted)}
+.text-link{text-decoration:underline;text-underline-offset:3px}
+.library-filters{align-items:end;grid-template-columns:minmax(150px,250px) minmax(180px,350px) auto;margin-bottom:18px}
+.library-filters p{margin:0 0 10px}
+.real-thumbnail{display:grid;place-items:center;position:relative;overflow:hidden;aspect-ratio:16/9;background:#172338}
+.real-thumbnail img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.real-thumbnail .play{position:relative}
+.real-thumbnail .video-duration{position:absolute;bottom:7px;right:7px;background:#101723ed;border-radius:5px;color:white;padding:2px 5px;font-size:.75rem}
+.shorts{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),200px))}
+.shorts .real-thumbnail{aspect-ratio:9/14}
+.video-label{display:grid;align-content:start}
+.video-label strong{line-height:1.35}
+.library:is(button){cursor:pointer}
+
+/* Calculator */
+.fuel-options{border:0;margin:17px 0 0;padding:0}
+.fuel-options legend{font-size:.875rem;font-weight:730;margin-bottom:6px}
+.fuel-options>div{display:flex;gap:7px}
+.fuel-options label{position:relative;cursor:pointer}
+.fuel-options input{position:absolute;opacity:0}
+.fuel-options span{display:block;padding:8px 16px;border:1px solid var(--line);border-radius:8px;font-size:.9rem;font-weight:720}
+.fuel-options input:checked+span{background:var(--mint);border-color:#8ecab1;color:var(--green)}
+.fuel-options input:focus-visible+span{outline:3px solid #13946c;outline-offset:3px}
+.primary-fields{margin-top:18px}
+.advanced{margin-top:17px;padding:12px;border:1px solid var(--line);border-radius:9px}
+.advanced summary{cursor:pointer;color:var(--ink);font-weight:700}
+.savings-summary{background:#0b5f49;color:white;border-radius:12px;padding:14px 17px}
+.savings-summary div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0}
+.savings-summary div+div{border-top:1px solid #ffffff4d}
+.savings-summary span{font-size:.9rem;font-weight:630}
+.savings-summary strong{font:800 clamp(1.13rem,2.3vw,1.85rem) ui-monospace,monospace;white-space:nowrap;letter-spacing:-.045em}
+.estimate .results{margin-top:9px}
+@media(max-width:760px){.profile-grid{grid-template-columns:1fr}.library-filters{grid-template-columns:1fr 1fr}.library-filters p{margin:0;grid-column:1/-1}.shorts{grid-template-columns:repeat(3,minmax(0,1fr))}.interior .video-grid:not(.shorts){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:450px){.watch{display:inline-flex;padding:7px;min-height:36px}.watch span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.header .amber{min-height:36px;padding:7px 10px}.shorts .play{width:30px;height:30px;font-size:.75rem}.profile{padding:9px}.profile strong{font-size:.9rem}}
