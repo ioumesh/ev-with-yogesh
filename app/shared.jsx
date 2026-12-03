@@ -1,8 +1,8 @@
-import { brand,channel,footer,instagram,links,outsideTab,subscribe } from '../config/site';
+import { brand,channel,footer,instagram,links,logo,outsideTab,subscribe } from '../config/site';
 import {YouTubeIcon,InstagramIcon} from './icons';
 
 export function Brand() {
-  return <a className="brand" href="/"><span className="bolt" aria-hidden="true">ϟ</span>{brand}</a>;
+  return <a className="brand" href="/"><img className="brand-logo" src={logo.image} width="40" height="40" alt=""/>{brand}</a>;
 }
 export function Header() {
   return <header><div className="container header"><Brand/><nav aria-label="Main navigation">{links.map(([label,url])=><a key={url} href={url}>{label}</a>)}</nav><div className="actions"><a className="btn outline watch" href={channel} {...outsideTab}><YouTubeIcon/> <span>Watch on YouTube</span></a><a className="btn subscribe" href={subscribe} {...outsideTab}><YouTubeIcon/> Subscribe</a></div></div></header>;

@@ -20,7 +20,7 @@ export default function Home(){
     <section id="videos"><h2>Featured Videos &amp; Shorts</h2><Videos/><SocialPreviews/></section>
     <section className="closing" aria-label="Buying checklist and ownership promises">
       <article className="checklist-card"><span className="eyebrow">Free EV Buying Checklist</span><h2>{checklistPage.title}</h2><p>{checklistPage.banner}</p><a className="btn amber" href={checklistPage.url}>Open Free Checklist</a></article>
-      <article id="about" className="surface promises"><h2>{about.title}</h2><p>{about.description}</p><ul>{about.promises.map(item=><li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul></article>
+      <article id="about" className="surface promises"><h2>{about.title}</h2><p>{about.description}</p><ul>{about.promises.map(item=><li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul><a className="btn outline about-link" href={about.url}>About Me</a></article>
     </section>
   </main><Footer/></>;
 }

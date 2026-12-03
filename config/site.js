@@ -1,7 +1,7 @@
 export const channel = 'https://www.youtube.com/@Evwithyogesh';
 export const instagram = 'https://www.instagram.com/evwithyogesh/';
 export const subscribe = 'https://urlgeni.us/youtube/channel/uEQ_cy';
-export const links = [['Home','/'],['Calculator','/calculator/'],['Videos / Shorts','/videos/'],['EV Buying Checklist','/checklist/'],['About Me','/#about']];
+export const links = [['Home','/'],['Calculator','/calculator/'],['Videos / Shorts','/videos/'],['EV Buying Checklist','/checklist/'],['About Me','/about/']];
 export const checklist = [
   ['Verify the battery health report', 'Ask for a dated OEM diagnostic or a compatible OBD state-of-health reading for the specific vehicle.'],
   ['Check battery warranty', 'Confirm remaining years and kilometres, coverage limits, and whether ownership transfer is allowed.'],
@@ -21,8 +21,10 @@ export const checklist = [
 ];
 
 export const brand = 'EV With Yogesh';
+export const logo = {image:'/ev-with-yogesh-logo.webp',icon:'/ev-with-yogesh-icon.png'};
 export const metadata = {
   title: brand+' | Real-World Indian EV Data',
+  icons:{icon:logo.icon},
   description: 'Real-world EV reviews, range and savings calculators, and a free EV buying checklist.'
 };
 export const profiles = [
@@ -51,6 +53,15 @@ export const checklistPage={
   url:'/checklist/',pdf:'/ev-buying-checklist.pdf',text:'/ev-buying-checklist.txt'
 };
 export const about={
+  url:'/about/',
+  pageTitle:'About Me',
+  introduction:'I am Yogesh, Founder and Creator of EV With Yogesh.',
+  story:[
+    'I started this channel after noticing a major gap in the Indian EV space: most buyers are held back by fear, confusion, and half-truths. People worry that electric vehicles are too expensive, might break down mid-journey, suffer from poor resale value, or require costly battery replacements. At the same time, many existing EV owners lack clear guidance on how to drive and charge their vehicles properly to keep the battery healthy for 8 to 10 years.',
+    'Instead of relying on company brochures or studio reviews, I document the unfiltered ground reality.',
+    'As a daily EV owner driving my Mahindra XEV 9S across real Indian highways, dense city traffic, and peak summer heat—relying entirely on public charging infrastructure—I face the exact same charging hurdles, service realities, and range questions that you do.',
+    "At EV With Yogesh, I don't ask you to take my word for it. Every review, range test, and battery guide is backed by unedited dashboard footage, live OBD diagnostics, and timestamped service bills—so you can verify the numbers yourself and make the right decision with complete confidence."
+  ],
   title:'Why Trust Yogesh?',
   description:'Yogesh is an EV owner who shares hands-on testing and ownership data from Indian roads.',
   promises:['No paid promotion changes our verdict.','Every number comes from a real car on a real road.','If we don’t know it, we test it before answering.']
