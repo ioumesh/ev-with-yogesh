@@ -1,0 +1,1 @@
+{"name":"ev-with-yogesh","private":true,"scripts":{"dev":"next dev","build":"next build","start":"next dev"},"dependencies":{"next":"16.4.6","react":"19.2.7","react-dom":"19.2.7"},"type":"module"}
