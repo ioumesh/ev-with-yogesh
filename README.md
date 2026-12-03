@@ -22,3 +22,5 @@ The EV Range and EV vs Petrol Savings calculators use editable vehicle presets. 
 - `config/videos.json` holds the YouTube catalog. Each entry contains its YouTube ID, title, thumbnail, format, and topic.
 - `config/calculators.js` and `config/savings.js` hold calculator presets, assumptions, and field settings.
 - `npm run build` regenerates the downloadable landscape checklist PDF and text file from the checklist config. Video players load after a viewer chooses Play, and each video also has a new-tab YouTube link.
+
+The doubt form uses FormSubmit for email delivery. Set `NEXT_PUBLIC_DOUBT_FORM_RECIPIENT` at build time or set the confirmed recipient alias in `config/site.js`. FormSubmit requires a one-time confirmation from the receiving inbox. Use its confirmed alias for future builds so the recipient email is kept out of the public page source. With an empty recipient the form is disabled and points visitors to Instagram.

@@ -81,3 +81,15 @@ export const media={
   featuredFormats:[['video','Long-Form Deep Dives'],['short','60-Sec Quick Shorts']]
 };
 export const outsideTab={target:'_blank',rel:'noopener noreferrer'};
+
+export const questions = {
+  url:'/ask/',
+  title:'Ask Yogesh a Question',
+  description:'Have a question about EV range, charging, battery health, or buying an EV? Send it to Yogesh.',
+  delivery:{
+    // Add the confirmed FormSubmit alias here to keep the recipient address out of the page source.
+    recipient:process.env.NEXT_PUBLIC_DOUBT_FORM_RECIPIENT || '',
+    endpoint:'https://formsubmit.co/',
+    subject:'New EV question from EV With Yogesh'
+  }
+};
