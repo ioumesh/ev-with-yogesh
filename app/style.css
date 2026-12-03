@@ -79,3 +79,19 @@
 .tool-method{background:white;border:1px solid var(--line);border-radius:10px;padding:11px 13px}
 @media(max-width:760px){.tool-layout{grid-template-columns:1fr}}
 @media(max-width:480px){.tool-chooser{grid-template-columns:1fr}.tool-nav{gap:5px}.tool-nav .btn{padding:7px 9px}.unit-field>span{font-size:.7rem}}
+
+.savings-results>div:nth-child(2){background:#142238;color:white;border-color:#142238}
+.savings-results>div:nth-child(2) dd{font-size:clamp(1.45rem,2.6vw,2.15rem)}
+.savings-results>div:nth-child(2) .metric-note{font:inherit;font-size:.8rem;letter-spacing:normal}
+.report-actions{padding:13px;margin-top:12px}
+.report-actions .actions{flex-wrap:wrap;gap:7px}
+.report-actions button{cursor:pointer}
+.report-actions .small,.premium-note{margin-top:6px}
+.manual-link{display:grid;gap:4px;margin-top:8px;font-size:.875rem}
+.manual-link input{width:100%;padding:7px;border:1px solid var(--line);border-radius:6px}
+.savings-faq{margin-top:36px}
+.savings-faq h2{margin-bottom:14px}
+.savings-faq details{padding:12px 16px}
+.savings-faq details+details{border-top:1px solid var(--line)}
+.savings-faq summary{cursor:pointer;font-weight:700}
+.savings-faq p{margin-top:7px}
