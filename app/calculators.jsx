@@ -1,16 +1,12 @@
 'use client';
 import {useEffect,useState} from 'react';
 import {estimateRange,estimateSavings} from './calculator/math';
-import {savingsFields,savingsPresets,readSavingsSettings} from './calculator/savings/settings';
+import {savingsFields,savingsPresets,readSavingsSettings} from '../config/savings';
 import SavingsActions from './calculator/savings/actions';
 
-const rangePresets = {
-  Scooter: {battery:3,consumption:30},
-  Motorcycle: {battery:4,consumption:40},
-  '3-wheeler': {battery:8,consumption:65},
-  Car: {battery:55,consumption:140},
-  SUV: {battery:79,consumption:180}
-};
+import {rangePresets,rangeDefaults} from '../config/calculators';
+import {outsideTab} from '../config/site';
+
 const money = new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
 const perKm = new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:2,maximumFractionDigits:2});
 const number = new Intl.NumberFormat('en-IN',{maximumFractionDigits:1});
@@ -42,8 +38,8 @@ export function Calculator({kind}){
   const presets=range?rangePresets:savingsPresets;
   const [vehicle,setVehicle]=useState('Scooter');
   const [values,setValues]=useState(()=>range?
-    {...rangePresets.Scooter,usable:95,health:100,driving:'Mixed',ac:false,load:false,cold:false}:
-    {...savingsPresets.Scooter,distance:40,days:26,petrol:100,tariff:8}
+    {...rangePresets.Scooter,...rangeDefaults}:
+    readSavingsSettings('').values
   );
   useEffect(()=>{
     if(range) return;
@@ -108,7 +104,7 @@ export function Calculator({kind}){
       {!range && <SavingsActions vehicle={vehicle} values={values} metrics={metrics}/>}
       <details className="method tool-method"><summary>How the estimate works</summary>
         {range ? <p>Usable energy is battery capacity × usable share × battery health. Range is usable energy in Wh divided by adjusted Wh/km. The estimate uses illustrative factors of ×0.95 for city, ×1.20 for highway, ×1.12 for AC, ×1.08 for heavy load and ×1.15 for cold weather.</p>
-        : <><p>Petrol cost per km is petrol price divided by mileage, plus servicing. EV cost per km is energy use adjusted for 90% charging efficiency, multiplied by the tariff, plus servicing. Five-year savings subtract the difference in upfront prices. Payback is the number of months of savings needed to recover a positive EV premium.</p><p>Operating CO₂ compares petrol combustion at 2.31 kg per litre with grid electricity at 0.716 kg per kWh. It covers driving and charging emissions. <a className="text-link" href="https://cea.nic.in/wp-content/uploads/baseline/2024/01/User_Guide__Version_19.0-1.pdf#page=4">CEA grid factor for FY 2022–23</a></p></>}
+        : <><p>Petrol cost per km is petrol price divided by mileage, plus servicing. EV cost per km is energy use adjusted for 90% charging efficiency, multiplied by the tariff, plus servicing. Five-year savings subtract the difference in upfront prices. Payback is the number of months of savings needed to recover a positive EV premium.</p><p>Operating CO₂ compares petrol combustion at 2.31 kg per litre with grid electricity at 0.716 kg per kWh. It covers driving and charging emissions. <a className="text-link" href="https://cea.nic.in/wp-content/uploads/baseline/2024/01/User_Guide__Version_19.0-1.pdf#page=4" {...outsideTab}>CEA grid factor for FY 2022–23</a></p></>}
       </details>
       <p className="small tool-note">Vehicle presets are examples. Use your own readings and prices for a closer estimate.</p>
     </section>

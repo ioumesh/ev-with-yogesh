@@ -1,11 +1,8 @@
-export const driveFactors = { City: 0.95, Mixed: 1, Highway: 1.2 };
-export const chargingEfficiency = 0.9;
-export const petrolKgPerLitre = 2.31;
-export const gridKgPerKWh = 0.716;
+import {driveFactors,conditionFactors,chargingEfficiency,petrolKgPerLitre,gridKgPerKWh} from '../../config/calculators.js';
 
 export function estimateRange({ battery, usable, health, consumption, driving, ac, load, cold }) {
   const energy = battery * usable / 100 * health / 100;
-  const adjusted = consumption * driveFactors[driving] * (ac ? 1.12 : 1) * (load ? 1.08 : 1) * (cold ? 1.15 : 1);
+  const adjusted = consumption * driveFactors[driving] * (ac ? conditionFactors.ac : 1) * (load ? conditionFactors.load : 1) * (cold ? conditionFactors.cold : 1);
   return { energy, adjusted, ratedRange: energy * 1000 / consumption, range: energy * 1000 / adjusted };
 }
 

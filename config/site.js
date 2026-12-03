@@ -1,0 +1,72 @@
+export const channel = 'https://www.youtube.com/@Evwithyogesh';
+export const instagram = 'https://www.instagram.com/evwithyogesh/';
+export const subscribe = 'https://urlgeni.us/youtube/channel/uEQ_cy';
+export const links = [['Home','/'],['Calculator','/calculator/'],['Videos / Shorts','/videos/'],['EV Buying Checklist','/checklist/'],['About Me','/#about']];
+export const checklist = [
+  ['Verify the battery health report', 'Ask for a dated OEM diagnostic or a compatible OBD state-of-health reading for the specific vehicle.'],
+  ['Check battery warranty', 'Confirm remaining years and kilometres, coverage limits, and whether ownership transfer is allowed.'],
+  ['Inspect the underbody', 'Have a qualified technician inspect the battery enclosure for dents, scrapes, corrosion or repairs.'],
+  ['Review service records', 'Match VIN, odometer and invoices. Ask about recalls, repairs and pending software updates.'],
+  ['Test AC charging', 'Connect the included charger or a compatible AC unit and confirm the car starts and sustains charging.'],
+  ['Test DC charging', 'Check connector compatibility and look for faults during a public fast-charge session.'],
+  ['Drive your usual route', 'Observe Wh/km and state-of-charge change in realistic traffic with climate control on.'],
+  ['Inspect tyres and alignment', 'Check tread, sidewalls, tyre age and uneven wear. Include replacement costs in your budget.'],
+  ['Check braking and regeneration', 'Confirm consistent braking and that regeneration settings work during the test drive.'],
+  ['Test climate and electronics', 'Run AC, cameras, sensors, lights, infotainment, windows and both keys.'],
+  ['Check the 12 V battery', 'Ask for a recent health check and confirm replacement history on used cars.'],
+  ['Confirm home charging feasibility', 'Get a qualified installer to check wiring, earthing, parking access and the installation quote.'],
+  ['Get an itemised on-road quote', 'Compare insurance, charger installation, accessories, financing and any recurring fees.'],
+  ['Check documents and transfers', 'Match VIN on the car and documents, then confirm registration, insurance and app account transfer.'],
+  ['Complete PDI before acceptance', 'Record condition, included equipment and open issues in writing before signing delivery paperwork.']
+];
+
+export const brand = 'EV With Yogesh';
+export const metadata = {
+  title: brand+' | Real-World Indian EV Data',
+  description: 'Real-world EV reviews, range and savings calculators, and a free EV buying checklist.'
+};
+export const profiles = [
+  {platform:'YouTube',url:channel,handle:'@Evwithyogesh',image:'/youtube-avatar.jpg'},
+  {platform:'Instagram',url:instagram,handle:'@evwithyogesh',image:'/instagram-avatar.jpg'}
+];
+export const stats=[
+  {value:'375K+',label:'Total Views',icon:'youtube',url:channel},
+  {value:'102+',label:'Real-World Videos',icon:'play',url:'/videos/'},
+  {value:'10,000+ km',label:'Personal EV Driven',icon:'distance'},
+  {value:'100%',label:'Unbiased & Owner-Tested',icon:'verified'}
+];
+export const hero = {
+  tag:'Real-World Indian EV Data',
+  headline:['Real-World EV Reviews.','Real Ownership Data.','No Marketing Hype.'],
+  description:'Tested on Indian roads in real heat & traffic. Dashboard readings, OBD battery health checks, and honest ownership costs.',
+  image:'/xev.webp',alt:'Silver Mahindra XEV 9S driving on a tree-lined road',
+  credit:'Mahindra XEV 9S · Photo by autoX',
+  source:'https://www.autox.com/reviews/car-reviews/mahindra-xev-9s-first-drive-review-mass-appeal-122427/',
+  telemetry:[['10,000+ km','Logged'],['Real Range','Tested'],['0%','Paid Bias']]
+};
+export const checklistPage={
+  title:checklist.length+'-Point EV Buying Checklist',
+  description:'Take this checklist to the showroom or use it during a used EV inspection.',
+  banner:'Nayi ya used EV lene ja rahe ho? Showroom jaane se pehle yeh checklist zaroor check karein. Isme OBD SOH, PDI aur hidden costs cover kiye gaye hain.',
+  url:'/checklist/',pdf:'/ev-buying-checklist.pdf',text:'/ev-buying-checklist.txt'
+};
+export const about={
+  title:'Why Trust Yogesh?',
+  description:'Yogesh is an EV owner who shares hands-on testing and ownership data from Indian roads.',
+  promises:['No paid promotion changes our verdict.','Every number comes from a real car on a real road.','If we don’t know it, we test it before answering.']
+};
+export const footer={
+  labels:['Home','EV Calculators','Videos & Shorts Library','EV Buying Checklist','About Me'],
+  bio:'India’s honest EV testing & ownership hub. Real dashboard numbers, battery engineering, and practical buying advice in simple language.',
+  contact:'Confused between two EVs or worried about battery health? Drop your question for our next video.',
+  copyright:'© 2026 EV With Yogesh. Drive Electric. Drive Smart. Drive With Real Data.'
+};
+export const media={
+  embedBase:'https://www.youtube-nocookie.com/embed/',
+  watchBase:'https://www.youtube.com/watch?v=',
+  shortsBase:'https://www.youtube.com/shorts/',
+  topics:['All topics','Range & efficiency','Charging & battery','Ownership & costs','Buying & comparisons','Reviews & features'],
+  libraryFormats:[['all','All uploads'],['video','Long-form'],['short','Shorts']],
+  featuredFormats:[['video','Long-Form Deep Dives'],['short','60-Sec Quick Shorts']]
+};
+export const outsideTab={target:'_blank',rel:'noopener noreferrer'};
