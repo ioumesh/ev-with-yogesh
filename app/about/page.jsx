@@ -1,6 +1,6 @@
 import {Header,Footer} from '../shared';
 import SocialPreviews from '../social-previews';
-import {about,brand,logo} from '../../config/site';
+import {about,brand} from '../../config/site';
 
 export const metadata={
   title:about.pageTitle+' | '+brand,
@@ -16,7 +16,7 @@ export default function AboutPage(){
         <p className="about-intro">{about.introduction}</p>
         {about.story.map(paragraph=><p key={paragraph}>{paragraph}</p>)}
       </div>
-      <img className="about-logo" src={logo.image} alt={brand+' logo'} width="640" height="640"/>
+      <figure className="about-portrait"><img src={about.portrait.image} alt={about.portrait.alt} width={about.portrait.width} height={about.portrait.height}/></figure>
     </article>
     <SocialPreviews/>
   </main><Footer/></>;

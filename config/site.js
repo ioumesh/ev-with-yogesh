@@ -55,6 +55,7 @@ export const checklistPage={
 export const about={
   url:'/about/',
   pageTitle:'About Me',
+  portrait:{image:'/yogesh-portrait.webp',alt:'Yogesh, founder of EV With Yogesh',width:854,height:1280},
   introduction:'I am Yogesh, Founder and Creator of EV With Yogesh.',
   story:[
     'I started this channel after noticing a major gap in the Indian EV space: most buyers are held back by fear, confusion, and half-truths. People worry that electric vehicles are too expensive, might break down mid-journey, suffer from poor resale value, or require costly battery replacements. At the same time, many existing EV owners lack clear guidance on how to drive and charge their vehicles properly to keep the battery healthy for 8 to 10 years.',
