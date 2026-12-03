@@ -1,86 +1,118 @@
 'use client';
 import {useState} from 'react';
+import {estimateRange,estimateSavings} from './calculator/math';
 
-const rupees = new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
-const rates = { Petrol: [102,13], Diesel:[90,17] };
-const styles = {City:0.9,Mixed:1,Highway:1.17};
-const defaults = {capacity:55,usable:95,soh:100,consumption:125,charge:8,days:30,ac:0,load:0,cold:0,loss:10,evPrice:0,icePrice:0,evService:0,iceService:0,evResale:0,iceResale:0};
+const rangePresets = {
+  Scooter: {battery:3,consumption:30},
+  Motorcycle: {battery:4,consumption:40},
+  '3-wheeler': {battery:8,consumption:65},
+  Car: {battery:55,consumption:140},
+  SUV: {battery:79,consumption:180}
+};
+const savingsPresets = {
+  Scooter: {consumption:30,mileage:45,petrolService:0.5,evService:0.2,premium:20000},
+  Motorcycle: {consumption:40,mileage:40,petrolService:0.6,evService:0.25,premium:30000},
+  Car: {consumption:140,mileage:15,petrolService:1.2,evService:0.6,premium:150000}
+};
+const money = new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
+const perKm = new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:2,maximumFractionDigits:2});
+const number = new Intl.NumberFormat('en-IN',{maximumFractionDigits:1});
+const decimal = new Intl.NumberFormat('en-IN',{maximumFractionDigits:2});
 
-function money(value) {return rupees.format(value);}
-export function Calculator({full=false}) {
-  const [distance,setDistance] = useState(60);
-  const [fuel,setFuel] = useState('Petrol');
-  const [style,setStyle] = useState('Mixed');
-  const [values,setValues] = useState(defaults);
-  const [price,setPrice] = useState(rates.Petrol[0]);
-  const [mileage,setMileage] = useState(rates.Petrol[1]);
-  const efficiency = values.consumption * styles[style] * (1+(values.ac+values.load)/100);
-  const energy = values.capacity * values.usable/100 * values.soh/100 * (1-values.cold/100);
-  const range = energy*1000/efficiency;
-  const monthlyDistance = distance*values.days;
-  const charging = monthlyDistance * efficiency/1000 / (1-values.loss/100) * values.charge;
-  const fueling = monthlyDistance * price/mileage;
-  const savings = fueling-charging;
-  const evTotal = values.evPrice + 60*charging + 5*values.evService - values.evResale;
-  const iceTotal = values.icePrice + 60*fueling + 5*values.iceService - values.iceResale;
-  const fuelSelect = event => {
-    const selected = event.target.value;
-    setFuel(selected); setPrice(rates[selected][0]); setMileage(rates[selected][1]);
-  };
-  const field = (key,label,min,max,step=1) => <NumberField key={key} label={label} min={min} max={max} step={step} value={values[key]} update={value=>setValues(previous=>({...previous,[key]:value}))}/>;
-  return <div className="calculator-grid">
-    <div className="inputs">
-      <label className="range-label" htmlFor={full?'full-km':'daily-km'}>Daily driving distance <output>{distance} km / day</output></label>
-      <input id={full?'full-km':'daily-km'} type="range" min="0" max={full?400:150} value={distance} style={{'--progress':distance/(full?400:150)*100+'%'}} onChange={e=>setDistance(Number(e.target.value))}/>
-      <div className="scale"><span>0 km</span><span>{full?200:75} km</span><span>{full?400:150} km</span></div>
-      <fieldset className="fuel-options">
-        <legend>Compare with</legend>
-        <div>{Object.keys(rates).map(type=><label key={type}><input type="radio" name={full?'full-fuel':'preview-fuel'} value={type} checked={fuel===type} onChange={fuelSelect}/><span>{type}</span></label>)}</div>
-      </fieldset>
-      {full && <>
-        <div className="fields compact primary-fields">
-          <label>Driving condition<select value={style} onChange={e=>setStyle(e.target.value)}>{Object.keys(styles).map(key=><option key={key}>{key}</option>)}</select></label>
-          {field('capacity','Battery capacity (kWh)',.1,250,.1)}
-          <NumberField label={fuel+' price (₹/L)'} min={0} max={500} step={.1} value={price} update={setPrice}/>
-          {field('charge','Electricity tariff (₹/kWh)',0,100,.1)}
-        </div>
-        <details className="advanced"><summary>Battery, driving &amp; vehicle costs</summary>
-        <h3>Battery &amp; driving</h3><div className="fields">
-          {field('usable','Usable battery (%)',1,100)}{field('soh','Battery state of health (%)',1,100)}{field('consumption','Baseline consumption (Wh/km)',1,1000)}{field('ac','AC / accessory overhead (%)',0,100)}{field('load','Extra load overhead (%)',0,100)}{field('cold','Cold-weather capacity loss (%)',0,90)}{field('days','Driving days per month',1,31)}
-        </div>
-        <h3>Energy prices</h3><div className="fields">
-          <NumberField label="Fuel efficiency (km/L)" min={.1} max={150} step={.1} value={mileage} update={setMileage}/>{field('loss','Charging losses (%)',0,80)}
-        </div>
-        <h3>Purchase, upkeep &amp; resale</h3><div className="fields">
-          {field('evPrice','EV purchase price (₹)',0,100000000)}{field('icePrice','Fuel vehicle purchase price (₹)',0,100000000)}{field('evService','EV annual upkeep (₹)',0,10000000)}{field('iceService','Fuel vehicle annual upkeep (₹)',0,10000000)}{field('evResale','EV resale after 5 years (₹)',0,100000000)}{field('iceResale','Fuel vehicle resale after 5 years (₹)',0,100000000)}
-        </div>
-        <p className="small">Enter on-road prices and include expected insurance, finance charges and other ownership expenses in annual upkeep as applicable.</p></details>
-      </>}
-      {!full && <p className="small">Illustrative estimate · 30 days/month · ₹{price}/L at {mileage} km/L · ₹8/kWh</p>}
-    </div>
-    <div className="estimate">
-      <div className="savings-summary" aria-live="polite">
-        <div><span>Monthly energy savings</span><strong>{money(savings)}</strong></div>
-        <div><span>5-year energy savings</span><strong>{money(savings*60)}</strong></div>
-      </div>
-      {full && <dl className="results" aria-live="polite">
-        <div><dt>Estimated EV range</dt><dd>{Math.round(range)} km</dd></div>
-        <div><dt>Monthly charging</dt><dd>{money(charging)}</dd></div>
-        <div><dt>Monthly fuel</dt><dd>{money(fueling)}</dd></div>
-        <div><dt>5-year EV ownership cost</dt><dd>{money(evTotal)}</dd></div>
-        <div><dt>5-year fuel vehicle ownership cost</dt><dd>{money(iceTotal)}</dd></div>
-        <div><dt>5-year EV ownership savings</dt><dd className={iceTotal>=evTotal?'positive':'negative'}>{money(iceTotal-evTotal)}</dd></div>
-      </dl>}
-      {full ? <details className="method"><summary>How these estimates are calculated</summary><p>Range divides the energy available after usable-capacity, battery health and cold-weather adjustments by adjusted consumption. City and highway apply illustrative factors of 0.90 and 1.17 to mixed consumption. AC and load add percentage overhead. Charging costs include grid energy lost during charging. Five-year ownership cost combines purchase, energy and upkeep and deducts resale. Defaults are illustrative.</p></details> : <a className="btn dark full-link" href="/calculator/">Open Full TCO &amp; Range Calculator →</a>}
-    </div>
-  </div>;
+function NumberField({label,unit,min=0,max,step=1,value,onChange}){
+  const [draft,setDraft]=useState(null);
+  return <label>{label}<span className="unit-field">
+    <input type="number" min={min} max={max} step={step} value={draft??value} onChange={event=>{
+      const raw=event.target.value;
+      const next=Number(raw);
+      setDraft(raw);
+      if(raw!=='' && Number.isFinite(next) && next>=min && next<=max) onChange(next);
+    }} onBlur={()=>setDraft(null)}/>
+    <span aria-hidden="true">{unit}</span>
+  </span></label>;
 }
 
-function NumberField({label,min,max,step,value,update}) {
-  const [draft,setDraft] = useState(null);
-  return <label>{label}<input type="number" min={min} max={max} step={step} value={draft??value} onChange={event=>{
-    const next=event.target.value;
-    setDraft(next);
-    if(next!=='' && Number(next)>=min && Number(next)<=max) update(Number(next));
-  }} onBlur={()=>setDraft(null)}/></label>;
+function Results({metrics}){
+  return <dl className="tool-results" aria-live="polite">
+    {metrics.map(([label,value,note])=><div key={label}>
+      <dt>{label}</dt><dd>{value}</dd>{note && <dd className="metric-note">{note}</dd>}
+    </div>)}
+  </dl>;
+}
+
+export function Calculator({kind}){
+  const range=kind==='range';
+  const presets=range?rangePresets:savingsPresets;
+  const [vehicle,setVehicle]=useState('Scooter');
+  const [values,setValues]=useState(()=>range?
+    {...rangePresets.Scooter,usable:95,health:100,driving:'Mixed',ac:false,load:false,cold:false}:
+    {...savingsPresets.Scooter,distance:40,days:26,petrol:100,tariff:8}
+  );
+  const update=(key,value)=>setValues(previous=>({...previous,[key]:value}));
+  const field=(key,label,unit,max,step=1,min=0)=>
+    <NumberField key={vehicle+key} label={label} unit={unit} min={min} max={max} step={step} value={values[key]} onChange={value=>update(key,value)}/>;
+  let metrics;
+  if(range){
+    const {energy,adjusted,ratedRange,range:distance}=estimateRange(values);
+    metrics=[
+      ['Estimated range',number.format(distance)+' km','Per full charge with these settings'],
+      ['Range at baseline consumption',number.format(ratedRange)+' km'],
+      ['Usable battery energy',decimal.format(energy)+' kWh'],
+      ['Adjusted consumption',number.format(adjusted)+' Wh/km']
+    ];
+  }else{
+    const {monthlyDistance,petrolPerKm,evPerKm,monthly,yearly,fiveYears,payback}=estimateSavings(values);
+    metrics=[
+      ['Monthly savings',money.format(monthly),money.format(yearly)+' per year'],
+      ['5-year savings',money.format(fiveYears),'Includes the difference in purchase price'],
+      ['Petrol running cost',perKm.format(petrolPerKm)+'/km',money.format(monthlyDistance*petrolPerKm)+' per month'],
+      ['EV running cost',perKm.format(evPerKm)+'/km',money.format(monthlyDistance*evPerKm)+' per month'],
+      ['Payback',payback===0?'Immediate':payback===null?'No payback':number.format(payback)+(payback===1?' month':' months')],
+      ['Monthly distance',number.format(monthlyDistance)+' km']
+    ];
+  }
+  return <div className="tool-layout">
+    <section className="surface tool-inputs" aria-label="Calculator inputs">
+      <div className="fields tool-fields">
+        <label className="wide-field">Vehicle type<select value={vehicle} onChange={event=>{
+          const selected=event.target.value;
+          setVehicle(selected);
+          setValues(previous=>({...previous,...presets[selected],...(selected==='Car'||selected==='SUV'?{}:{ac:false})}));
+        }}>{Object.keys(presets).map(type=><option key={type}>{type}</option>)}</select></label>
+        {range ? <>
+          {field('battery','Battery capacity','kWh',350,.1,.1)}
+          {field('consumption','Baseline consumption','Wh/km',1000,1,1)}
+          {field('usable','Usable battery','%',100,1,1)}
+          {field('health','Battery health','%',100,1,1)}
+          <label className="wide-field">Driving conditions<select value={values.driving} onChange={event=>update('driving',event.target.value)}><option>City</option><option>Mixed</option><option>Highway</option></select></label>
+          <fieldset className="condition-toggles wide-field"><legend>Adjust for your drive</legend>
+            {((vehicle==='Car'||vehicle==='SUV')?[['ac','AC on']]:[]).concat([['load','Heavy load'],['cold','Cold weather']]).map(([key,label])=><label key={key}><input type="checkbox" checked={values[key]} onChange={event=>update(key,event.target.checked)}/>{label}</label>)}
+          </fieldset>
+        </> : <>
+          {field('distance','Daily distance','km',1000,1)}
+          {field('days','Driving days per month','days',31,1)}
+          {field('petrol','Petrol price','₹/L',500,.01)}
+          {field('mileage','Petrol mileage','km/L',250,.1,.1)}
+          {field('consumption','EV consumption','Wh/km',1000,1,1)}
+          {field('tariff','Electricity tariff','₹/kWh',100,.01)}
+          <details className="advanced wide-field">
+            <summary>Servicing &amp; purchase price</summary>
+            <div className="fields tool-fields">
+              {field('petrolService','Petrol servicing','₹/km',100,.01)}
+              {field('evService','EV servicing','₹/km',100,.01)}
+              <div className="wide-field">{field('premium','EV purchase price minus petrol','₹',10000000,1,-10000000)}</div>
+            </div>
+          </details>
+        </>}
+      </div>
+    </section>
+    <section aria-label="Calculator results">
+      <Results metrics={metrics}/>
+      <details className="method tool-method"><summary>How the estimate works</summary>
+        {range ? <p>Usable energy is battery capacity × usable share × battery health. Range is usable energy in Wh divided by adjusted Wh/km. The estimate uses illustrative factors of ×0.95 for city, ×1.20 for highway, ×1.12 for AC, ×1.08 for heavy load and ×1.15 for cold weather.</p>
+        : <p>Running costs include energy and servicing. The EV calculation assumes 90% charging efficiency. Monthly savings use your monthly distance. Five-year savings subtract the purchase-price difference, and payback divides a positive EV premium by positive monthly savings.</p>}
+      </details>
+      <p className="small tool-note">Vehicle presets are examples. Use your own readings and prices for a closer estimate.</p>
+    </section>
+  </div>;
 }
