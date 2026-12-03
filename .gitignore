@@ -4,3 +4,5 @@ out/
 
 /public/ev-buying-checklist.pdf
 /public/ev-buying-checklist.txt
+
+.env.local
