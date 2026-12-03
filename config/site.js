@@ -91,6 +91,11 @@ export const questions = {
     // Add the confirmed FormSubmit alias here to keep the recipient address out of the page source.
     recipient:process.env.NEXT_PUBLIC_DOUBT_FORM_RECIPIENT || '',
     endpoint:'https://formsubmit.co/',
+    emailjs:{
+      serviceId:process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || '',
+      templateId:process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || '',
+      publicKey:process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || ''
+    },
     subject:'New EV question from EV With Yogesh'
   }
 };

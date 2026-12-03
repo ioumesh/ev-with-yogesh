@@ -24,3 +24,7 @@ The EV Range and EV vs Petrol Savings calculators use editable vehicle presets. 
 - `npm run build` regenerates the downloadable landscape checklist PDF and text file from the checklist config. Video players load after a viewer chooses Play, and each video also has a new-tab YouTube link.
 
 The doubt form uses FormSubmit for email delivery. Set `NEXT_PUBLIC_DOUBT_FORM_RECIPIENT` at build time or set the confirmed recipient alias in `config/site.js`. FormSubmit requires a one-time confirmation from the receiving inbox. Use its confirmed alias for future builds so the recipient email is kept out of the public page source. With an empty recipient the form is disabled and points visitors to Instagram.
+
+### EmailJS with Gmail
+
+In EmailJS, connect Gmail as an email service and create a template with a fixed **To Email** equal to the receiving inbox. Set **Reply To** to `{{email}}` and use `{{name}}`, `{{message}}`, and `{{consent}}` in the template body. Configure `NEXT_PUBLIC_EMAILJS_SERVICE_ID`, `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID`, and `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` in `.env.local` before building. When all three are set, the form uses EmailJS and displays that provider in the consent text.
